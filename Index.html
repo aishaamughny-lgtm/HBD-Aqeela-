@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD Aqeela dari Aisha 💙</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&family=Pacifico&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #e0f2fe; /* Pastel Blue */
+            overflow: hidden;
+            margin: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-cake { font-family: 'Pacifico', cursive; }
+        .font-aisha { font-family: 'Caveat', cursive; }
+
+        /* Floating Balloons */
+        .balloon-bg {
+            position: absolute;
+            bottom: -150px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            z-index: 0;
+            animation: floatUp 12s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        /* Flame Animation */
+        .flame {
+            width: 15px;
+            height: 25px;
+            background: #ffae00;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            margin: 0 auto;
+            animation: flicker 0.5s infinite alternate;
+            box-shadow: 0 0 15px #ffae00;
+        }
+
+        @keyframes flicker {
+            from { transform: scale(1); opacity: 0.9; }
+            to { transform: scale(1.15); opacity: 1; }
+        }
+
+        /* Revealed Content Container */
+        #main-container {
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #wish-content {
+            display: none;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1s ease-out;
+        }
+
+        .show-wishes {
+            display: block !important;
+            opacity: 1 !important;
+            transform: scale(1) !important;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .letter-paper {
+            background: #fff;
+            background-image: linear-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 100% 1.6rem;
+            line-height: 1.6rem;
+            border-left: 5px solid #93c5fd;
+            padding-top: 0.5rem;
+            word-wrap: break-word;
+        }
+        
+        #scroll-box::-webkit-scrollbar {
+            width: 5px;
+        }
+        #scroll-box::-webkit-scrollbar-thumb {
+            background: #bfdbfe;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <!-- Latar Belakang Balon -->
+    <div id="balloon-yard" class="fixed inset-0 pointer-events-none"></div>
+
+    <div id="main-container" class="z-10 w-full max-w-lg px-6 text-center">
+        
+        <!-- BAGIAN 1: KUE ULTAH -->
+        <div id="cake-section" class="flex flex-col items-center cursor-pointer group" onclick="makeWish()">
+            <div id="candle-group">
+                <div id="flame-element" class="flame"></div>
+                <div class="w-2 h-10 bg-blue-100 mx-auto rounded-t-full border-b-2 border-blue-200"></div>
+            </div>
+            
+            <svg width="280" height="220" viewBox="0 0 200 160" class="filter drop-shadow-lg">
+                <rect x="50" y="40" width="100" height="40" rx="10" fill="#ffffff" />
+                <rect x="50" y="55" width="100" height="8" fill="#dbeafe" /> 
+                <rect x="30" y="80" width="140" height="60" rx="10" fill="#bfdbfe" />
+                <rect x="30" y="105" width="140" height="12" fill="#ffffff" opacity="0.4" />
+                <ellipse cx="100" cy="145" rx="90" ry="15" fill="#60a5fa" opacity="0.6" />
+                <circle cx="70" cy="95" r="3" fill="#ffb7b2" />
+                <circle cx="100" cy="115" r="3" fill="#b2e2f2" />
+                <circle cx="130" cy="90" r="3" fill="#fee1e8" />
+                <circle cx="150" cy="120" r="3" fill="#e2f0cb" />
+            </svg>
+            
+            <p id="instruction" class="mt-8 text-blue-600 font-bold text-xl animate-bounce">
+                Ketuk kuenya untuk tiup lilin! 🎂
+            </p>
+        </div>
+
+        <!-- BAGIAN 2: PESAN & DOA -->
+        <div id="wish-content" class="relative">
+            <div id="scroll-box" class="bg-white/90 backdrop-blur-lg p-6 md:p-8 rounded-[40px] shadow-2xl border-4 border-white max-h-[85vh] overflow-y-auto">
+                <h1 class="font-cake text-4xl text-blue-500 mb-2">HBD Aqeela! 💙</h1>
+                <p class="text-blue-300 font-bold tracking-widest text-xs mb-6 uppercase">Barakallah Fii Umrik</p>
+                
+                <!-- Kumpulan Doa -->
+                <div class="space-y-3 text-gray-700 text-sm md:text-base text-left italic mb-6">
+                    <p class="flex items-start"><span class="mr-2">✨</span><span>Semoga di umur yang baru ini, Aqeela makin bahagia, sehat selalu, dan dilimpahkan rezeki yang berkah.</span></p>
+                    <p class="flex items-start"><span class="mr-2">🤲</span><span>Semoga setiap langkah Aqeela selalu dijaga dan dimudahkan oleh Allah SWT dalam segala urusan.</span></p>
+                    <p class="flex items-start"><span class="mr-2">⭐</span><span>Semoga semua cita-cita dan impian Aqeela satu per satu menjadi nyata dengan cara yang paling indah.</span></p>
+                    <p class="flex items-start"><span class="mr-2">☀️</span><span>Semoga hatimu selalu tenang, pikiranmu selalu jernih, dan harimu selalu penuh dengan keceriaan.</span></p>
+                </div>
+
+                <!-- Surat Utama dari Aisha -->
+                <div class="letter-paper p-5 rounded-xl text-left shadow-inner border border-blue-50">
+                    <p class="font-aisha text-2xl text-blue-600 mb-2">Dari Aisha untuk Aqeela,</p>
+                    <div class="text-gray-700 text-sm leading-relaxed space-y-4 font-medium">
+                        <p>
+                            "Selamat Ulang Tahun, Aqeela! Makasih banyak udah jadi temen yang sangat berarti buatku" 
+                            <br><span class="text-blue-400 font-bold">(ﾉ≧∀≦)ﾉ♡</span>
+                        </p>
+                        
+                        <p>"Aqeelaa, kamu perempuan yang spesial banget. Jangan pernah nyerah yaa, Qel. Kamu perempuan keren yang berhak bahagia."</p>
+                        
+                        <p>
+                            "Aqeela, mungkin kedepannya bakal ada banyak rintangan yang kamu laluin, tapi apapun pilihanmu kedepannya, aku bakal terus dukung kamu!" 
+                            <br><span class="text-blue-400 font-bold">(≧▽≦)</span>
+                        </p>
+                        
+                        <p>"Aku juga minta maaf, kalau selama ini belum jadi temen yang sebaik itu buat kamu. Tapi aku bakal berusaha jadi temen yang lebih baik lagi."</p>
+                        
+                        <p>
+                            "Semogaa, momen-momen yang akan kita lalu nanti bakal jadi momen yang menyenangkan dan berkesan di hati Aqeela" 
+                            <br><span class="text-blue-400 font-bold">ﾟ.+:｡∩(・ω・)∩ﾟ.+:｡</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-center gap-6 text-2xl animate-pulse">
+                    <span>🍭</span><span>🌈</span><span>🧁</span>
+                </div>
+            </div>
+            
+            <button onclick="location.reload()" class="mt-4 text-xs text-blue-500 font-bold bg-white/50 px-4 py-2 rounded-full hover:bg-white transition-all">
+                Mulai Ulang ✨
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const balloonColors = ['#ffdee9', '#e2f0cb', '#b5ead7', '#c7ceea', '#ffdac1', '#e0f2fe', '#f3e5f5'];
+        const yard = document.getElementById('balloon-yard');
+
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon-bg';
+            const size = Math.random() * 60 + 40;
+            const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+            balloon.style.width = size + 'px';
+            balloon.style.height = (size * 1.3) + 'px';
+            balloon.style.backgroundColor = color;
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.animationDuration = (Math.random() * 8 + 8) + 's';
+            
+            const line = document.createElement('div');
+            line.style.width = '1px';
+            line.style.height = '80px';
+            line.style.background = 'rgba(255,255,255,0.6)';
+            line.style.position = 'absolute';
+            line.style.bottom = '-80px';
+            line.style.left = '50%';
+            balloon.appendChild(line);
+            yard.appendChild(balloon);
+            setTimeout(() => balloon.remove(), 12000);
+        }
+
+        for(let i=0; i<12; i++) { setTimeout(createBalloon, i * 600); }
+        setInterval(createBalloon, 1500);
+
+        function makeWish() {
+            const flame = document.getElementById('flame-element');
+            const instruction = document.getElementById('instruction');
+            const cakeSection = document.getElementById('cake-section');
+            const wishContent = document.getElementById('wish-content');
+
+            flame.style.display = 'none';
+            instruction.innerText = 'Wishes are coming true... ✨';
+            spawnConfetti();
+
+            setTimeout(() => {
+                cakeSection.style.transform = 'scale(0.8) translateY(-30px)';
+                cakeSection.style.opacity = '0';
+                setTimeout(() => {
+                    cakeSection.classList.add('hidden');
+                    wishContent.classList.add('show-wishes');
+                }, 400);
+            }, 600);
+        }
+
+        function spawnConfetti() {
+            for (let i = 0; i < 60; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.backgroundColor = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-20px';
+                conf.style.borderRadius = i % 2 === 0 ? '50%' : '2px';
+                document.body.appendChild(conf);
+                const anim = conf.animate([{ transform: 'translateY(0) rotate(0)', opacity: 1 }, { transform: `translateY(100vh) rotate(${Math.random() * 1000}deg)`, opacity: 0 }], { duration: Math.random() * 3000 + 2500, easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)' });
+                anim.onfinish = () => conf.remove();
+            }
+        }
+    </script>
+</body>
+</html>
